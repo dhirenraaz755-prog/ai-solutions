@@ -1,0 +1,84 @@
+/* Admin overrides — fix inline style references in PHP files */
+
+/* Fix old --navy color references in inline styles */
+[style*="color:var(--navy)"], [style*="color: var(--navy)"] { color: var(--ink) !important; }
+[style*="color:var(--cyan)"], [style*="color: var(--cyan)"] { color: var(--mint-dim) !important; }
+[style*="color:var(--cyan-dim)"], [style*="color: var(--cyan-dim)"] { color: var(--mint-dim) !important; }
+[style*="color:var(--green)"], [style*="color: var(--green)"] { color: var(--mint-dim) !important; }
+
+/* Keep sidebar text dark for readability */
+.sidebar .sb-link,
+.sidebar .sb-link i,
+.sidebar .sb-link:hover,
+.sidebar .sb-link:hover i,
+.sidebar .sb-link.active,
+.sidebar .sb-link.active i {
+  color: #111827 !important;
+}
+
+/* Fix old background var references in inline styles */
+[style*="background:var(--cyan-pale)"], [style*="background: var(--cyan-pale)"] { background: var(--teal-pale) !important; }
+[style*="background:var(--purple-pale)"], [style*="background: var(--purple-pale)"] { background: var(--violet-pale) !important; }
+[style*="background:var(--green-pale)"], [style*="background: var(--green-pale)"] { background: var(--mint-pale) !important; }
+
+/* Force readable table text */
+.card table td, .card table th { color: var(--ink-2) !important; }
+thead th { color: var(--ink-4) !important; background: var(--bg-alt) !important; }
+tbody td { color: var(--ink-2) !important; }
+.stat-num { color: var(--ink) !important; }
+.stat-lbl { color: var(--ink-4) !important; }
+
+/* Ensure admin panel text stays readable across light and dark modes */
+body,
+.admin-main,
+.topbar,
+.content,
+.card,
+.chart-box,
+.stat-card,
+.extra-stat-card,
+.form-card,
+.form-row,
+.table-wrap,
+.gallery-admin-grid,
+.admin-gal-item,
+.alert,
+.empty-state,
+.page-hd,
+.admin-footer {
+  color: var(--ink) !important;
+}
+
+body.dark-mode,
+body.dark-mode .admin-main,
+body.dark-mode .topbar,
+body.dark-mode .content,
+body.dark-mode .card,
+body.dark-mode .chart-box,
+body.dark-mode .stat-card,
+body.dark-mode .extra-stat-card,
+body.dark-mode .form-card,
+body.dark-mode .form-row,
+body.dark-mode .table-wrap,
+body.dark-mode .gallery-admin-grid,
+body.dark-mode .admin-gal-item,
+body.dark-mode .alert,
+body.dark-mode .empty-state,
+body.dark-mode .page-hd,
+body.dark-mode .admin-footer {
+  color: var(--ink) !important;
+}
+
+/* Chart boxes */
+div.chart-box { background: var(--card-bg) !important; border: 1.5px solid var(--rule) !important; border-radius: var(--radius-lg) !important; padding: 22px 24px !important; box-shadow: var(--shadow-xs) !important; }
+div.chart-box h3 { color: var(--ink) !important; font-family: var(--font-d) !important; font-weight: 700 !important; font-size: .95rem !important; }
+
+/* Stats layout in feedback / inquiry pages */
+div[style*="display:grid"][style*="grid-template-columns:repeat(4,1fr)"] { gap: 16px !important; }
+
+/* ── Fix edit modal transparent box (var(--surface) was undefined) ── */
+#editModal > div {
+  background: var(--card-bg) !important;
+  border: 1.5px solid #e5e7eb !important;
+  box-shadow: 0 32px 80px rgba(0,0,0,.30), 0 0 0 1px rgba(0,0,0,.04) !important;
+}
