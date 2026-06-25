@@ -124,19 +124,11 @@ ai-solutions/
 
 ## A note on the folder name
 
-The folder on disk is currently `ai-solutions-updated`. Branding everywhere in the code just says "AI-Solutions," so it'd be worth renaming the folder to `ai-solutions` for consistency. To do that:
+The folder on disk is currently `ai-solutions-`. Branding everywhere in the code just says "AI-Solutions," so it'd be worth renaming the folder to `ai-solutions` for consistency. To do that:
 
 1. Stop Apache so nothing has the folder locked.
-2. Rename it — `mv ai-solutions-updated ai-solutions` (Mac/Linux) or right-click → Rename on Windows.
+2. Rename it — `mv ai-solutions- ai-solutions` (Mac/Linux) or right-click → Rename on Windows.
 3. Restart Apache and update your browser URL.
 4. Worth a quick check for any hardcoded path references in `.htaccess` files, though everything internally uses relative paths so it should just work.
 
-## Things worth fixing before going live
-
-- A lot of the SQL across both the public and admin pages is built by directly concatenating `$_POST`/`$_GET` values into the query string instead of using prepared statements. This is the biggest thing to clean up before this touches production — switching to `mysqli` prepared statements would close off a lot of SQL injection risk.
-- No CSRF tokens on admin forms — add/edit/delete/toggle actions could be triggered by a forged request if an admin is logged in and visits a malicious page.
-- Image uploads (gallery, events, articles, projects) don't validate file type before saving — worth adding an extension/MIME check.
-- There's a leftover `admin/recaptcha-debug.log` file sitting in the admin folder. Should be deleted or gitignored, not something you want shipping to production.
-- The default DB credentials (`root` / no password) are fine for local dev but obviously need to change for any real deployment.
-- Each `uploads/` subfolder has its own `.htaccess` — worth double-checking these actually block PHP execution, so someone can't upload a malicious script disguised as an image.
-- The login lockout system, bcrypt hashing, reCAPTCHA v3, and session timeout are already solid groundwork for security — the SQL injection and CSRF gaps above are really the main things left to close.
+ 
